@@ -47,16 +47,17 @@ contract FundMeTest is Test{
     function testPriceFeedVersionIsAccurate()public{
         uint256 version = fundMe.getVersion();
         assertEq(version, 4);
-        //INTERESTING: if we want to test this and just put:
-        // >> forge test --mt testPriceFeedVersionIsAccurate
-        // it will fail (use mt for single unit test)
-        //why? because anvil spins up a local blockchain so it cant
-        // connect to chainlink datafeed. So what to do? DO THIS:
-        // >> forge test --mt testPriceFeedVersionIsAccurate --fork-url $SEPOLIA_RPC_URL
-        // spins anvil, but simulates our transactions like they are on sepolia chain
-        // THIS WILL STILL COST GAS
+        /** */
+         * if we want to test this and just put:
+         * forge test --mt testPriceFeedVersionIsAccurate
+         * it will fail (use mt for single test)
+         * why? because anvil spins up a local blockchain so it cant
+         *  connect to chainlink datafeed. So what to do? DO THIS:
+         *  >> forge test --mt testPriceFeedVersionIsAccurate --fork-url $SEPOLIA_RPC_URL
+         * spins anvil, but simulates our transactions like they are on sepolia chain
+         * THIS WILL STILL COST GAS 
+         */
 
-        
     }
 
     function testFundFailsWithoutEnoughEth() public{
